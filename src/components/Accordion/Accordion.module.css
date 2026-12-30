@@ -1,0 +1,123 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--color-border);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+  background-color: transparent;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.item.active {
+  background: linear-gradient(
+    95deg,
+    #0057e6 0%,
+    #092d9c 55%,
+    #0a0b52 100%
+  );
+  border-bottom-color: transparent;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 24px;
+}
+
+.trigger {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item.active .trigger {
+  padding: 24px 0 10px;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  transition: color 0.25s ease;
+}
+
+.item.active .title {
+  color: var(--color-white);
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-white);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.readMore:hover {
+  opacity: 0.85;
+}
+
+.readMoreIcon {
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.readMore:hover .readMoreIcon {
+  transform: translate(2px, -2px);
+}
+
+/* Smooth accordion expand/collapse using grid-template-rows */
+.panelWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.item.active .panelWrapper {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.description {
+  max-width: 480px;
+  padding: 0 24px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (min-width: 1280px) {
+  .title {
+    font-size: 22px;
+  }
+}

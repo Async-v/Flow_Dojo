@@ -45,6 +45,10 @@
   color: var(--color-text-secondary);
 }
 
+.description:last-child {
+  margin-bottom: 0;
+}
+
 .actions {
   display: flex;
   align-items: center;
