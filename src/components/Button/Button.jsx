@@ -6,11 +6,13 @@ const Button = ({
   href,
   onClick,
   type = "button",
+  variant = "primary",
   icon = <FiArrowUpRight />,
   className = "",
   ...rest
 }) => {
-  const combinedClassName = `${styles.button} ${className}`.trim();
+  const variantClass = variant !== "primary" ? styles[variant] || "" : "";
+  const combinedClassName = `${styles.button} ${variantClass} ${className}`.trim();
 
   const content = (
     <>

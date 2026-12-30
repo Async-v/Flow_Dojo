@@ -51,3 +51,31 @@
 .iconBox svg {
   transition: transform 0.2s ease;
 }
+
+.blue {
+  background: linear-gradient(135deg, var(--color-accent-dark) 0%, var(--color-accent) 100%);
+  color: var(--color-white);
+}
+
+.blue:hover {
+  background: linear-gradient(135deg, #001b5e 0%, #004fd6 100%);
+}
+
+.blue .iconBox {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.light {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.light:hover {
+  background-color: #f2f5ff;
+}
+
+.light .iconBox {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}

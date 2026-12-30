@@ -10,7 +10,6 @@
   align-items: stretch;
   width: 100%;
   max-width: 1440px;
-  min-height: 600px;
   margin: 0 auto;
 }
 
@@ -19,8 +18,8 @@
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  padding: 72px 24px 48px 32px;
-  gap: 56px;
+  padding: 56px 24px 32px 32px;
+  gap: 48px;
 }
 
 .textBlock {
@@ -67,12 +66,12 @@
 
 @media (min-width: 1280px) {
   .left {
-    padding: 88px 32px 56px 64px;
+    padding: 64px 32px 32px 64px;
   }
 }
 
 @media (min-width: 1440px) {
   .left {
-    padding: 96px 40px 64px 80px;
+    padding: 72px 40px 40px 80px;
   }
 }

@@ -1,0 +1,260 @@
+.section {
+  width: 100%;
+  background-color: var(--color-bg);
+  margin: 0;
+  padding: 0 12px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 560px;
+  margin: 0 auto;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 56px 28px 56px 32px;
+  border-right: 1px solid var(--color-border);
+}
+
+.right {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cardsWrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex: 0 0 88px;
+  min-width: 88px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.active {
+  flex: 1 1 0%;
+  cursor: default;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.cardImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.active .cardImage {
+  transform: scale(1.03);
+}
+
+/* Color overlay per card: rich solid tint when collapsed, dramatic gradient when expanded */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--collapsed-overlay, rgba(0, 72, 200, 0.92));
+  transition: background 0.45s ease, opacity 0.45s ease;
+  z-index: 1;
+}
+
+.card.active .overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 46, 0.28) 0%,
+    rgba(6, 22, 68, 0.16) 42%,
+    rgba(0, 74, 214, 0.88) 84%,
+    rgba(0, 88, 240, 0.96) 100%
+  );
+}
+
+/* Collapsed strip content */
+.collapsedContent {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 28px;
+  opacity: 1;
+  transition: opacity 0.25s ease 0.15s;
+}
+
+.card.active .collapsedContent {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.cardNumber {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.verticalLogoWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+}
+
+.verticalLogo {
+  display: block;
+  height: 18px;
+  width: auto;
+  max-width: none;
+  transform: rotate(-90deg);
+}
+
+/* Expanded card content */
+.expandedContent {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 440px;
+  padding: 24px 32px 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.card.active .expandedContent {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.35s ease 0.18s;
+}
+
+.expandedTop {
+  display: flex;
+  align-items: center;
+}
+
+.expandedLogo {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.expandedBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.metric {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.storyMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 240px;
+}
+
+.storyDescription {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (min-width: 1280px) {
+  .container {
+    min-height: 620px;
+  }
+
+  .left {
+    padding: 64px 36px 64px 64px;
+  }
+
+  .card {
+    flex: 0 0 112px;
+    min-width: 112px;
+  }
+
+  .expandedContent {
+    padding: 28px 36px 36px;
+  }
+
+  .metric {
+    font-size: 68px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    min-height: 680px;
+  }
+
+  .left {
+    padding: 72px 48px 72px 80px;
+  }
+
+  .card {
+    flex: 0 0 132px;
+    min-width: 132px;
+  }
+
+  .expandedContent {
+    padding: 32px 40px 40px;
+  }
+
+  .metric {
+    font-size: 76px;
+  }
+
+  .storyMeta {
+    max-width: 260px;
+  }
+
+  .storyDescription {
+    font-size: 14px;
+  }
+}

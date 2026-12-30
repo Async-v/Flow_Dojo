@@ -2,11 +2,13 @@ import Button from "../Button/Button";
 import styles from "./HeroText.module.css";
 
 const HeroText = ({
+  as: Heading = "h1",
   eyebrow,
   title,
   description,
   primaryLabel = "Talk to Expert",
   primaryHref = "#contact",
+  primaryVariant = "primary",
   onPrimaryClick,
   secondaryLabel,
   secondaryHref = "#success-stories",
@@ -22,7 +24,7 @@ const HeroText = ({
         </p>
       )}
 
-      {title && <h1 className={styles.title}>{title}</h1>}
+      {title && <Heading className={styles.title}>{title}</Heading>}
 
       {description && <p className={styles.description}>{description}</p>}
 
@@ -30,6 +32,7 @@ const HeroText = ({
         <div className={styles.actions}>
           {primaryLabel && (
             <Button
+              variant={primaryVariant}
               href={onPrimaryClick ? undefined : primaryHref}
               onClick={onPrimaryClick}
             >
