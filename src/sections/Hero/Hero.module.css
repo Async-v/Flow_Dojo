@@ -1,0 +1,78 @@
+.hero {
+  width: 100%;
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 600px;
+  margin: 0 auto;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 72px 24px 48px 32px;
+  gap: 56px;
+}
+
+.textBlock {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.marqueeBlock {
+  width: 100%;
+  min-width: 0;
+}
+
+.right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Fade the left 10% of the hero SVG smoothly into the white background */
+.right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20%;
+  background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+  object-position: right center;
+}
+
+@media (min-width: 1280px) {
+  .left {
+    padding: 88px 32px 56px 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .left {
+    padding: 96px 40px 64px 80px;
+  }
+}

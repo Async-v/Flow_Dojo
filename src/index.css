@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/Sora-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/Switzer-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: "Sora", sans-serif;
+  --font-body: "Switzer", sans-serif;
+
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #666666;
+  --color-border: #eaeaea;
+  --color-dark: #000000;
+  --color-white: #ffffff;
+  --color-accent: #005eff;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  min-width: 1024px;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
